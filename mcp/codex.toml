@@ -1,0 +1,6 @@
+# Add to ~/.codex/config.toml
+# Export API_HUB_KEY in your shell environment before launching Codex.
+
+[mcp_servers.openapi_hub]
+url = "https://openapihub.dev/mcp"
+env_http_headers = { "X-Hub-Key" = "API_HUB_KEY" }

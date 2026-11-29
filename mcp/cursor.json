@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "openapi-hub": {
+      "url": "https://openapihub.dev/mcp",
+      "headers": {
+        "X-Hub-Key": "${env:API_HUB_KEY}"
+      }
+    }
+  }
+}
