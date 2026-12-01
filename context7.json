@@ -1,0 +1,12 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "OpenAPI Hub",
+  "description": "Unified read-only crypto market data, blockchain explorer, multi-chain JSON-RPC, and remote MCP examples for openapihub.dev.",
+  "branch": "main",
+  "excludeFiles": ["LICENSE"],
+  "rules": [
+    "Always load API_HUB_KEY from environment variables or a secret store and send it via the X-Hub-Key header; never hardcode or log API keys.",
+    "Call GET https://openapihub.dev/discover?q=<task> or the discover_endpoints MCP tool before scanning full OpenAPI specs.",
+    "OpenAPI Hub is strictly read-only: do not attempt transaction signing, order submission, or write JSON-RPC calls."
+  ]
+}

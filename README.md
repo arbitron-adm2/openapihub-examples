@@ -76,6 +76,14 @@ Remote MCP is served over Streamable HTTP at `https://openapihub.dev/mcp`. Disco
 - **Cursor:** see [`mcp/cursor.json`](mcp/cursor.json)
 - **Codex CLI (`~/.codex/config.toml`):** see [`mcp/codex.toml`](mcp/codex.toml)
 
+## Install as an Agent Skill
+
+Install [`SKILL.md`](SKILL.md) (`openapihub-crypto-data`) into Claude Code, Codex, Cursor, or other Agent Skills-compatible coding agents:
+
+```bash
+npx skills add arbitron-adm2/openapihub-examples
+```
+
 ## License
 
 MIT — see [`LICENSE`](LICENSE).
