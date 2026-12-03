@@ -1,33 +1,42 @@
 # OpenAPI Hub Examples
 
-Python, TypeScript, cURL, and MCP quickstart examples for **[OpenAPI Hub](https://openapihub.dev)** (`openapihub.dev`) — a unified read-only crypto market data, blockchain explorer, JSON-RPC, and remote MCP gateway.
+Python, TypeScript, cURL, and MCP quickstart examples for **[OpenAPI Hub](https://openapihub.dev)** (`openapihub.dev`) — a unified read-only crypto market data, DeFi, prediction markets, blockchain explorer, JSON-RPC, and remote MCP gateway.
 
 > Note: `openapihub.dev` is an independent project maintained under `arbitron-adm2` and is not affiliated with any third-party organization of a similar name.
 
 ## Quick Links
 
-- Docs & Explorer: https://openapihub.dev
+- Docs & Live Playground: https://openapihub.dev
+- Get a Free API Key (Keyless Sandbox / SIWE / Telegram): https://openapihub.dev/get-key
+- Crypto Arbitrage Guide: https://openapihub.dev/use-cases/crypto-arbitrage
 - Agent Index: https://openapihub.dev/llms.txt
 - Task Discovery (unauthenticated): `GET https://openapihub.dev/discover?q=<task>`
 - Remote MCP Endpoint (Streamable HTTP): `https://openapihub.dev/mcp`
 - Live Status JSON: https://openapihub.dev/status.json
-- Free API Key Bot: [@openapihubot](https://t.me/openapihubot)
-- Updates Channel: [@openapihub](https://t.me/openapihub)
+- Updates Channel (EN): [@openapihub_en](https://t.me/openapihub_en)
 
-## Authentication & Secret Handling
+## Zero-Signup Sandbox & Authentication
 
-Get a free read-only API key from [@openapihubot](https://t.me/openapihubot).
+You can try core read-only market, DeFi, and MCP endpoints **without an API key** (low-rate keyless sandbox per IP):
+
+```bash
+curl -sS "https://openapihub.dev/unified/markets/venues"
+```
+
+When you need full rate limits, get a free read-only API key at [https://openapihub.dev/get-key](https://openapihub.dev/get-key) (or via [@openapihubot](https://t.me/openapihubot)).
 
 Always load `API_HUB_KEY` from your environment or secret store and pass it in the `X-Hub-Key` request header. Never hardcode the key in source files, URLs, prompts, logs, or committed config files.
 
 ```bash
-export API_HUB_KEY="your-key-from-openapihubot"
+export API_HUB_KEY="your-key-from-openapihub"
 ```
 
 ## Examples Included
 
 | Path | Description |
 | --- | --- |
+| `examples/prediction-arb-watcher/watch.py` | Zero-dependency live Prediction Market Arb (Polymarket/Kalshi) & DEX/CEX Spread watcher (works in keyless sandbox) |
+| `examples/perp-funding-radar/radar.py` | Zero-dependency Perpetual Funding APR & DeFi Yield Radar (Aave / Morpho / Pendle, works in keyless sandbox) |
 | `examples/curl/discover_and_call.sh` | Unauthenticated `/discover`, `/status.json`, and authenticated `X-Hub-Key` REST + batch token lookup |
 | `examples/python/quickstart.py` | Zero-dependency Python (stdlib `urllib`) discovery, schema card inspection, and authenticated route calls |
 | `examples/typescript/quickstart.ts` | Zero-dependency TypeScript / Node.js (`fetch`) discovery and authenticated REST calls |
@@ -36,6 +45,16 @@ export API_HUB_KEY="your-key-from-openapihubot"
 | `mcp/codex.toml` | Streamable HTTP MCP config for Codex CLI |
 
 ## Running the Examples
+
+### Live Arbitrage & Funding Starters (Python 3.10+, zero dependencies, keyless sandbox ready)
+
+```bash
+# Prediction market arbs + DEX/CEX spreads (no API key needed for --once sandbox test):
+python3 examples/prediction-arb-watcher/watch.py --once
+
+# Perpetual funding APR + Aave/Morpho/Pendle yields:
+python3 examples/perp-funding-radar/radar.py --once
+```
 
 ### cURL / Bash
 
@@ -65,11 +84,15 @@ API_HUB_KEY="..." node examples/typescript/quickstart.ts "token price"
 
 ### Remote MCP Setup
 
-Remote MCP is served over Streamable HTTP at `https://openapihub.dev/mcp`. Discovery methods (`initialize`, `notifications/initialized`, `ping`, `tools/list`) work without authentication; `tools/call` requires the `X-Hub-Key` header.
+Remote MCP is served over Streamable HTTP at `https://openapihub.dev/mcp`. Discovery (`initialize`, `ping`, `tools/list`) and low-rate sandbox tool calls work without authentication; pass `X-Hub-Key` for full limits.
 
-- **Claude Code CLI:**
+- **Claude Code CLI (keyless sandbox):**
   ```bash
-  claude mcp add --transport http openapi-hub https://openapihub.dev/mcp \
+  claude mcp add --transport http openapihub https://openapihub.dev/mcp
+  ```
+- **Claude Code CLI (with free higher-limit key):**
+  ```bash
+  claude mcp add --transport http openapihub https://openapihub.dev/mcp \
     --header "X-Hub-Key: $API_HUB_KEY"
   ```
 - **Claude Code project config:** see [`mcp/claude-code.json`](mcp/claude-code.json)
@@ -78,7 +101,7 @@ Remote MCP is served over Streamable HTTP at `https://openapihub.dev/mcp`. Disco
 
 ## Install as an Agent Skill
 
-Install [`SKILL.md`](SKILL.md) (`openapihub-crypto-data`) into Claude Code, Codex, Cursor, or other Agent Skills-compatible coding agents:
+Install [`SKILL.md`](SKILL.md) (`openapihub-crypto-data`) into Claude Code, Codex, Cursor, OpenClaw, or other Agent Skills-compatible coding agents:
 
 ```bash
 npx skills add arbitron-adm2/openapihub-examples
